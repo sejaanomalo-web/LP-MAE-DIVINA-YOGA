@@ -1,94 +1,88 @@
-"use client";
-
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { Reveal } from "@/components/ui/reveal";
+import { corporateSolutions } from "@/data/corporate";
 import { whatsappUrl } from "@/lib/whatsapp";
 
-const portfolio = [
-  {
-    id: "respiracao-consciente",
-    number: "01",
-    title: "Respiração consciente",
-    text: "Ferramentas simples para reconhecer sinais de tensão, recuperar foco e criar pausas possíveis durante o expediente.",
-    image: "/images/pranayama.jpg",
-    position: "center 22%",
-  },
-  {
-    id: "niyamas",
-    number: "02",
-    title: "Niyamas",
-    text: "Princípios de autocuidado, disciplina e presença traduzidos para relações e escolhas no ambiente de trabalho.",
-    image: "/images/casa-altar.jpg",
-    position: "center",
-  },
-  {
-    id: "tae",
-    number: "03",
-    title: "T.A.E.",
-    text: "Uma experiência breve de atenção, escuta e consciência emocional para equipes que vivem sob alta demanda.",
-    image: "/images/carol-retrato.jpg",
-    position: "center 35%",
-  },
-  {
-    id: "roda-da-vida",
-    number: "04",
-    title: "Roda da Vida",
-    text: "Leitura visual de prioridades para reconhecer desequilíbrios e transformar percepção em próximos passos realistas.",
-    image: "/images/roda-da-vida.jpg",
-    position: "center 60%",
-  },
-  {
-    id: "laborais",
-    number: "05",
-    title: "Laborais com Yoga",
-    text: "Movimentos acessíveis, respiração e relaxamento para prevenir sobrecarga e devolver mobilidade ao corpo ao longo do dia.",
-    image: "/images/laborais-sesc.jpg",
-    position: "center 55%",
-  },
-];
-
-const proposalUrl = whatsappUrl("Olá, Reinor! Quero receber uma proposta de ações da Mãe Divina para minha empresa.");
+export const corporateProposalUrl = whatsappUrl("Olá, Reinor! Quero receber uma proposta de ações da Mãe Divina para minha empresa.");
 
 export function CorporatePortfolio() {
   return (
-    <section id="portfolio" className="bg-paper py-24 md:py-36">
+    <section id="portfolio" className="scroll-mt-20 bg-paper py-24 md:py-36">
       <div className="content-shell">
-        <div>
-          <span className="eyebrow">Portfólio estático</span>
-          <h2 className="display-title mt-5 text-[3.5rem] sm:text-[5rem] lg:text-[7rem]">Ferramentas que cabem na vida real.</h2>
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+          <Reveal>
+            <p className="eyebrow">Portfólio</p>
+            <h2 className="display-title mt-6 text-[3.4rem] sm:text-[4.8rem] lg:text-[6.4rem]">Cuidado que cabe na rotina da empresa.</h2>
+            <p className="mt-8 max-w-2xl text-sm leading-8 text-ink-soft">
+              Pessoas bem cuidadas sustentam equipes mais presentes, saudáveis e criativas. Por isso, unimos Yoga, meditação, educação em saúde mental e Segurança do Trabalho em ações desenhadas a partir do contexto real de cada organização — sem fórmulas prontas.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <ol className="border-t border-ink/15">
+              {corporateSolutions.map((item) => (
+                <li key={item.slug} className="border-b border-ink/15">
+                  <Link href={`#${item.slug}`} className="group flex items-center gap-5 py-4">
+                    <span className="w-9 shrink-0 font-display text-xl text-terracotta">{item.numeral}</span>
+                    <span className="flex-1 font-display text-2xl text-ink transition-colors group-hover:text-terracotta md:text-[1.7rem]">{item.title}</span>
+                    <ArrowRight size={16} className="shrink-0 text-ink/35 transition group-hover:translate-x-1 group-hover:text-terracotta" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
 
-        <div className="mt-16 space-y-5">
-          {portfolio.map((item, index) => (
-            <article key={item.id} id={item.id} className="grid scroll-mt-28 overflow-hidden border border-ink/12 bg-[#fffaf5] md:grid-cols-[0.8fr_1.2fr]">
-              <div className={`relative min-h-[330px] ${index % 2 === 1 ? "md:order-2" : ""}`}>
-                <Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 100vw, 44vw" className="object-cover" style={{ objectPosition: item.position }} />
-              </div>
-              <div className="flex min-h-[330px] flex-col justify-between p-7 md:p-10">
-                <div className="flex items-center justify-between">
-                  <span className="text-[0.6rem] font-semibold uppercase text-terracotta">Ferramenta</span>
-                  <span className="text-[0.6rem] text-ink/35">{item.number}</span>
+        <div className="mt-20 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {corporateSolutions.map((item, index) => (
+            <Reveal key={item.slug} delay={(index % 3) * 0.06} id={item.slug} className="scroll-mt-28">
+              <article className="group flex h-full flex-col overflow-hidden border border-ink/12 bg-[#fffaf5]">
+                <Link href={`/empresas/${item.slug}`} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden>
+                  <Image
+                    src={item.image.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                    style={{ objectPosition: item.image.position ?? "center" }}
+                  />
+                </Link>
+                <div className="flex flex-1 flex-col p-7 md:p-8">
+                  <span className="font-display text-xl text-terracotta">{item.numeral}</span>
+                  <h3 className="mt-4 font-display text-[2.2rem] font-medium leading-[1.02] md:text-[2.5rem]">{item.title}</h3>
+                  <p className="mt-5 flex-1 text-[0.8125rem] leading-7 text-ink-soft">{item.summary}</p>
+                  <Link
+                    href={`/empresas/${item.slug}`}
+                    className="mt-8 inline-flex min-h-11 items-center justify-center gap-2 self-start border border-terracotta/35 px-5 text-[0.65rem] font-bold uppercase text-terracotta transition-colors hover:bg-terracotta hover:text-white"
+                  >
+                    Conhecer <ArrowUpRight size={14} />
+                  </Link>
                 </div>
-                <div className="mt-12">
-                  <h3 className="font-display text-[2.8rem] font-medium leading-[0.95] sm:text-[3.6rem] lg:text-[5rem]">{item.title}</h3>
-                  <p className="mt-6 max-w-xl text-xs leading-6 text-ink-soft">{item.text}</p>
-                  <a href={whatsappUrl(`Olá! Quero aprofundar a solução “${item.title}” para minha empresa.`)} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase text-terracotta">
-                    Saiba mais <ArrowUpRight size={15} />
-                  </a>
-                </div>
-              </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        <div id="contato-empresas" className="mt-16 flex flex-col gap-8 bg-forest p-8 text-white md:flex-row md:items-center md:justify-between md:p-12">
-          <div>
-            <p className="text-[0.62rem] font-semibold uppercase text-gold">Próximo passo</p>
-            <p className="mt-3 max-w-2xl font-display text-4xl font-medium leading-[1.05] text-[#fffaf5] md:text-5xl">Conte o contexto. A proposta nasce depois da escuta.</p>
-          </div>
-          <a href={proposalUrl} target="_blank" rel="noreferrer" className="button-light shrink-0">Solicitar proposta <MessageCircle size={16} /></a>
-        </div>
+        <p className="mt-8 max-w-3xl text-[0.65rem] leading-5 text-ink/50">
+          As ações de Yoga e bem-estar são complementares e não substituem inventário de riscos, avaliação técnica, acompanhamento clínico ou demais obrigações de Saúde e Segurança do Trabalho.
+        </p>
+
+        <CorporateCta className="mt-16" />
       </div>
     </section>
+  );
+}
+
+export function CorporateCta({ className = "" }: { className?: string }) {
+  return (
+    <div id="contato-empresas" className={`flex flex-col gap-8 bg-forest p-8 text-white md:flex-row md:items-center md:justify-between md:p-12 ${className}`}>
+      <div>
+        <p className="text-[0.62rem] font-semibold uppercase text-gold">Próximo passo</p>
+        <p className="mt-3 max-w-2xl font-display text-4xl font-medium leading-[1.05] text-[#fffaf5] md:text-5xl">Conte: como podemos ajudar sua empresa a continuar crescendo?</p>
+      </div>
+      <a href={corporateProposalUrl} target="_blank" rel="noreferrer" className="button-light shrink-0">Solicitar proposta <MessageCircle size={16} /></a>
+    </div>
   );
 }

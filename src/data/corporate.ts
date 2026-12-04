@@ -1,0 +1,217 @@
+import type { VideoLink } from "@/data/media";
+
+export type CorporateImage = { src: string; alt: string; position?: string };
+
+export type CorporateSolution = {
+  slug: string;
+  numeral: string;
+  title: string;
+  /** Resumo curto usado no cartão do portfólio e no menu. */
+  summary: string;
+  /** Frase de destaque no topo da página do item. */
+  tagline: string;
+  intro: string[];
+  image: CorporateImage;
+  gallery: CorporateImage[];
+  forWhom: string;
+  benefits: string[];
+  formats: string[];
+  /** Bloco extra opcional (ex.: temas de palestra, metodologia). */
+  highlight?: { eyebrow: string; title: string; items: { title: string; text: string }[] };
+  /** Link de vídeo do item (YouTube, Instagram...). Vazio = bloco oculto. */
+  videoHref: string;
+};
+
+export const corporateSolutions: CorporateSolution[] = [
+  {
+    slug: "nr1-saude-mental",
+    numeral: "I",
+    title: "NR-1 & Saúde Mental",
+    summary:
+      "Ações educativas e práticas que apoiam o programa de gestão de riscos psicossociais da empresa, com foco em prevenção, escuta e cuidado com as pessoas.",
+    tagline: "Conformidade começa na gestão. Cuidado começa nas pessoas.",
+    intro: [
+      "A atualização da NR-1 colocou os riscos psicossociais no centro da gestão de Saúde e Segurança do Trabalho. Sobrecarga, estresse e relações frágeis afetam presença, saúde e capacidade de decisão — e pedem ações contínuas, não eventos isolados.",
+      "Unindo a formação em Segurança do Trabalho ao Yoga, à meditação e à educação em saúde mental, a Mãe Divina desenha planos de ação a partir do contexto real de cada equipe, sem fórmulas prontas.",
+    ],
+    image: { src: "/images/visao-comunidade.jpg", alt: "Prática coletiva de Yoga no átrio de uma empresa", position: "center 40%" },
+    gallery: [
+      { src: "/images/empresas-reinor-apresentacao.jpg", alt: "Reinor apresentando conteúdo para uma equipe em sala de reunião", position: "center 35%" },
+      { src: "/images/roda-da-vida.jpg", alt: "Auditório com colaboradores durante ação de saúde mental", position: "center" },
+    ],
+    forWhom: "Empresas que estão estruturando ou fortalecendo o programa de gerenciamento de riscos psicossociais e querem ações práticas para as equipes.",
+    benefits: [
+      "Plano de ação alinhado ao inventário de riscos da empresa",
+      "Educação sobre estresse, sobrecarga e sinais de alerta",
+      "Ferramentas práticas de regulação emocional para o dia a dia",
+      "Registro das ações realizadas para compor o programa interno",
+    ],
+    formats: ["Diagnóstico e conversa inicial", "Palestras de sensibilização", "Programas recorrentes", "Trilhas por setor ou liderança"],
+    highlight: {
+      eyebrow: "Como trabalhamos",
+      title: "Da atenção despertada ao hábito sustentado.",
+      items: [
+        { title: "Diagnóstico", text: "Escuta do contexto, das demandas e dos riscos já mapeados pela empresa." },
+        { title: "Interesse", text: "Comunicação e encontros de entrada que aproximam as pessoas do tema." },
+        { title: "Experiência", text: "Práticas guiadas que transformam conceitos em vivências assimiláveis." },
+        { title: "Continuidade", text: "Trilhas recorrentes para que o cuidado vire repertório da equipe." },
+      ],
+    },
+    videoHref: "",
+  },
+  {
+    slug: "mindfulness",
+    numeral: "II",
+    title: "Mindfulness",
+    summary:
+      "Treino de atenção plena para reduzir a reatividade, melhorar o foco e trazer mais clareza às decisões em ambientes de alta demanda.",
+    tagline: "Atenção não é infinita. Mas pode ser treinada.",
+    intro: [
+      "Mindfulness é a prática de estar presente, com intenção e sem julgamento, no que está acontecendo agora. Em equipes que vivem sob pressão, essa habilidade faz diferença na forma de comunicar, decidir e lidar com imprevistos.",
+      "Os encontros combinam explicações simples, meditações guiadas e exercícios curtos que cabem na rotina de trabalho — para que a atenção plena não fique só na sala de prática.",
+    ],
+    image: { src: "/images/meditacoes.jpg", alt: "Prática de meditação conduzida no espaço de uma empresa", position: "center 60%" },
+    gallery: [
+      { src: "/images/meditacao-grupo.jpg", alt: "Grupo em meditação sentado lado a lado", position: "center" },
+      { src: "/images/visao-comunidade.jpg", alt: "Colaboradores em prática coletiva no átrio da empresa", position: "center 40%" },
+    ],
+    forWhom: "Equipes e lideranças que convivem com prazos, excesso de informação e decisões rápidas.",
+    benefits: [
+      "Mais foco e menos dispersão ao longo do expediente",
+      "Redução da reatividade em situações de pressão",
+      "Escuta mais presente nas relações de trabalho",
+      "Práticas curtas para repetir sozinho, a qualquer momento",
+    ],
+    formats: ["Vivência pontual", "Ciclo de 4 a 8 encontros", "Pausas guiadas no expediente", "Online ou presencial"],
+    videoHref: "",
+  },
+  {
+    slug: "respiracao-consciente",
+    numeral: "III",
+    title: "Respiração consciente",
+    summary:
+      "Ferramentas simples de respiração para reconhecer sinais de tensão, recuperar o foco e criar pausas possíveis durante o expediente.",
+    tagline: "A ferramenta mais acessível que existe: a própria respiração.",
+    intro: [
+      "A forma como respiramos muda o estado do corpo e da mente. Com técnicas de pranayama adaptadas ao ambiente corporativo, as pessoas aprendem a perceber a própria ativação e a voltar ao equilíbrio em poucos minutos.",
+      "São exercícios sem necessidade de roupa especial ou espaço amplo — podem ser feitos na mesa, antes de uma reunião difícil ou no fim de um dia intenso.",
+    ],
+    image: { src: "/images/pranayama.jpg", alt: "Praticante realizando exercício de respiração alternada", position: "center 22%" },
+    gallery: [
+      { src: "/images/oficina-pranayama-nadi.jpg", alt: "Oficina de pranayama com respiração alternada", position: "center 30%" },
+      { src: "/images/oficina-pranayama.jpg", alt: "Grupo sentado durante oficina de respiração", position: "center" },
+    ],
+    forWhom: "Qualquer equipe — especialmente áreas com atendimento ao público, metas intensas ou trabalho sob pressão.",
+    benefits: [
+      "Recuperação mais rápida após momentos de estresse",
+      "Mais clareza e foco antes de tarefas importantes",
+      "Apoio à qualidade do sono e ao descanso",
+      "Técnicas fáceis de lembrar e aplicar sozinho",
+    ],
+    formats: ["Oficina prática", "Pausas respiratórias no expediente", "Módulo dentro de programas", "Online ou presencial"],
+    videoHref: "",
+  },
+  {
+    slug: "laborais-com-yoga",
+    numeral: "IV",
+    title: "Laborais com Yoga",
+    summary:
+      "Movimentos acessíveis, respiração e relaxamento para prevenir sobrecarga e devolver mobilidade ao corpo ao longo do dia.",
+    tagline: "Pausas que devolvem o corpo ao trabalho.",
+    intro: [
+      "A ginástica laboral ganha outra profundidade quando une movimento, respiração e atenção. As sessões de Yoga laboral aliviam tensões acumuladas pela postura, pela repetição e pelo tempo sentado.",
+      "As práticas são adaptadas ao espaço disponível e ao perfil da equipe, respeitando todos os corpos — sem exigir experiência prévia.",
+    ],
+    image: { src: "/images/laborais-sesc.jpg", alt: "Colaboradores em prática de Yoga laboral com braços elevados", position: "center 55%" },
+    gallery: [
+      { src: "/images/visao-comunidade.jpg", alt: "Prática de Yoga em grupo no átrio de uma empresa", position: "center 40%" },
+      { src: "/images/meditacoes.jpg", alt: "Instrutora conduzindo prática em ambiente corporativo", position: "center 60%" },
+    ],
+    forWhom: "Empresas que querem incluir pausas ativas na rotina, de escritórios a áreas operacionais.",
+    benefits: [
+      "Alívio de tensões no pescoço, ombros e lombar",
+      "Mais disposição e mobilidade durante o expediente",
+      "Prevenção de sobrecarga física e mental",
+      "Momento de integração entre as pessoas da equipe",
+    ],
+    formats: ["Sessões semanais de 15 a 30 min", "Aulas no início ou fim do expediente", "Ações em datas especiais", "No local da empresa"],
+    videoHref: "",
+  },
+  {
+    slug: "palestras-e-comunicacao",
+    numeral: "V",
+    title: "Palestras e comunicação",
+    summary:
+      "Palestras com conteúdo claro, experiência guiada e ferramentas simples para continuar depois do encontro.",
+    tagline: "Ideias que o corpo consegue lembrar.",
+    intro: [
+      "Cada palestra une conteúdo, vivência e diálogo. Em vez de só ouvir, os participantes experimentam na prática uma ferramenta que podem levar para o dia a dia.",
+      "Os temas são ajustados ao momento da empresa — de campanhas como Janeiro Branco e Setembro Amarelo a SIPATs, convenções e encontros de liderança.",
+    ],
+    image: { src: "/images/empresas-reinor-apresentacao.jpg", alt: "Reinor conduzindo palestra para equipe em sala de reunião", position: "center 35%" },
+    gallery: [
+      { src: "/images/roda-da-vida.jpg", alt: "Auditório com colaboradores durante palestra", position: "center" },
+      { src: "/images/laborais-sesc.jpg", alt: "Participantes em vivência prática após palestra", position: "center 55%" },
+    ],
+    forWhom: "SIPATs, campanhas de saúde, convenções, encontros de liderança e integrações de equipe.",
+    benefits: [
+      "Conteúdo acessível, sem jargão",
+      "Vivência prática incluída em cada encontro",
+      "Ferramentas para aplicar logo depois",
+      "Temas ajustados à realidade da empresa",
+    ],
+    formats: ["Palestra de 40 a 90 min", "Palestra + vivência", "Rodas de conversa", "Presencial ou online"],
+    highlight: {
+      eyebrow: "Temas de palestra",
+      title: "Alguns dos temas mais procurados.",
+      items: [
+        { title: "Respirar sob pressão", text: "Como reconhecer ativação, criar pausas e recuperar capacidade de resposta." },
+        { title: "Atenção não é infinita", text: "Foco, fadiga mental e escolhas possíveis em ambientes de alta demanda." },
+        { title: "Presença nas relações", text: "Escuta, limites e consciência para conversas mais humanas e produtivas." },
+      ],
+    },
+    videoHref: "",
+  },
+  {
+    slug: "roda-da-vida",
+    numeral: "VI",
+    title: "Roda da Vida",
+    summary:
+      "Leitura visual de prioridades para reconhecer desequilíbrios e transformar percepção em próximos passos realistas.",
+    tagline: "Enxergar o todo para escolher o próximo passo.",
+    intro: [
+      "A Roda da Vida é uma dinâmica de autoconhecimento que ajuda cada pessoa a olhar para as diferentes áreas da própria vida — saúde, trabalho, relações, lazer, propósito — e perceber onde há equilíbrio e onde falta atenção.",
+      "Conduzida em grupo, a dinâmica abre espaço para reflexão, conversa e compromissos concretos, sempre respeitando a privacidade de cada participante.",
+    ],
+    image: { src: "/images/roda-da-vida.jpg", alt: "Colaboradores reunidos em auditório durante a dinâmica Roda da Vida", position: "center" },
+    gallery: [
+      { src: "/images/empresas-reinor-apresentacao.jpg", alt: "Condução de dinâmica com equipe em sala de reunião", position: "center 35%" },
+      { src: "/images/eventos-turma.jpg", alt: "Grupo reunido ao final de um encontro", position: "center" },
+    ],
+    forWhom: "Equipes em momentos de mudança, planejamento de ano, integração de novos colaboradores e programas de desenvolvimento.",
+    benefits: [
+      "Clareza sobre prioridades pessoais e profissionais",
+      "Conversas mais honestas sobre equilíbrio e sobrecarga",
+      "Metas pequenas, realistas e possíveis de acompanhar",
+      "Fortalecimento da confiança entre as pessoas",
+    ],
+    formats: ["Dinâmica de 1h30 a 2h", "Módulo dentro de programas", "Encontros de liderança", "Presencial"],
+    videoHref: "",
+  },
+];
+
+export function getCorporateSolution(slug: string) {
+  return corporateSolutions.find((item) => item.slug === slug);
+}
+
+export function solutionVideo(item: CorporateSolution): VideoLink {
+  return {
+    href: item.videoHref,
+    eyebrow: `Vídeo · ${item.title}`,
+    title: `Veja ${item.title} na prática.`,
+    text: "Um pouco de como essa ação acontece com as equipes.",
+    poster: item.gallery[0]?.src ?? item.image.src,
+    posterAlt: item.gallery[0]?.alt ?? item.image.alt,
+    posterPosition: item.gallery[0]?.position,
+  };
+}

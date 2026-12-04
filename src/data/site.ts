@@ -1,4 +1,5 @@
 import { partners } from "@/data/partners";
+import { corporateSolutions } from "@/data/corporate";
 
 export type MenuLink = {
   label: string;
@@ -87,10 +88,8 @@ export const navigation: NavigationItem[] = [
     label: "Para empresas",
     href: "/empresas",
     items: [
-      { label: "NR1 & Saúde Mental", href: "/empresas#nr1", description: "Ferramentas para equipes" },
-      { label: "Palestras", href: "/empresas#palestras", description: "Conteúdo que vira prática" },
-      { label: "Ferramentas e Dinâmicas", href: "/empresas#portfolio", description: "Práticas para o dia a dia das equipes" },
-      { label: "Seja nosso parceiro", href: `https://wa.me/${siteContact.whatsappNumber}?text=Ol%C3%A1%2C%20quero%20conhecer%20as%20solu%C3%A7%C3%B5es%20para%20empresas.`, description: "Fale pelo WhatsApp" },
+      { label: "Portfólio", href: "/empresas#portfolio", description: "Todas as ações para empresas" },
+      ...corporateSolutions.map((item) => ({ label: `${item.numeral} · ${item.title}`, href: `/empresas/${item.slug}` })),
     ],
   },
   {
