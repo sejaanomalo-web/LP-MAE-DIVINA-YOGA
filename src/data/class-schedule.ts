@@ -15,14 +15,18 @@ export type ClassSchedule = {
 };
 
 export const defaultClassSchedule: ClassSchedule = {
-  title: "Agenda de aulas",
+  title: "Horários de Yoga 2027",
   introduction:
-    "Escolha o horário que mais combina com a sua rotina. As práticas acolhem diferentes níveis de experiência; fale com a equipe para confirmar a vaga antes da primeira aula.",
+    "Escolha o horário que mais combina com a sua rotina. As turmas iniciantes acolhem quem está começando; as intermediárias aprofundam a prática. Fale com a equipe para confirmar a vaga antes da primeira aula.",
   slots: [
-    { id: "segunda", day: "Segunda-feira", time: "18h30 e 19h40", activity: "Hatha Yoga", teacher: "Carol", note: "" },
-    { id: "terca", day: "Terça-feira", time: "18h30 e 19h40", activity: "Hatha Yoga e meditação", teacher: "Carol & Reinor", note: "" },
-    { id: "quarta", day: "Quarta-feira", time: "18h30 e 19h40", activity: "Hatha Yoga", teacher: "Carol", note: "" },
-    { id: "quinta", day: "Quinta-feira", time: "16h e 18h30", activity: "Hatha Yoga", teacher: "Carol", note: "" },
-    { id: "sabado", day: "Sábado", time: "9h", activity: "Hatha Yoga", teacher: "Carol", note: "" },
+    { id: "segunda-noite", day: "Segunda-feira", time: "18h30 e 19h40", activity: "Hatha Yoga · Turma Iniciante", teacher: "Prof. Carol", note: "" },
+    { id: "terca-manha", day: "Terça-feira", time: "8h", activity: "Hatha Yoga · Turma Iniciante", teacher: "Prof. Carol", note: "" },
+    { id: "terca-1830", day: "Terça-feira", time: "18h30", activity: "Hatha Yoga · Turma Intermediária", teacher: "Prof. Carol", note: "" },
+    { id: "terca-1940", day: "Terça-feira", time: "19h40", activity: "Hatha Yoga", teacher: "Prof. Reinor", note: "" },
+    { id: "quarta-noite", day: "Quarta-feira", time: "18h30 e 19h40", activity: "Hatha Yoga · Turma Iniciante", teacher: "Prof. Carol", note: "" },
+    { id: "quinta-17", day: "Quinta-feira", time: "17h", activity: "Hatha Yoga · Turma Iniciante", teacher: "Prof. Carol", note: "" },
+    { id: "quinta-1830", day: "Quinta-feira", time: "18h30", activity: "Hatha Yoga · Turma Intermediária", teacher: "Prof. Carol", note: "" },
+    { id: "sabado-9", day: "Sábado", time: "9h", activity: "Hatha Yoga · Turma Iniciante II", teacher: "Prof. Carol", note: "" },
+    { id: "sabado-1030", day: "Sábado", time: "10h30", activity: "Hatha Yoga", teacher: "Prof. Reinor", note: "" },
   ],
 };

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SiteVideoSection } from "@/components/ui/site-video";
+import { VideoLinkSection } from "@/components/ui/video-link-section";
 import { nossaCasaVideo } from "@/data/media";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -27,7 +27,7 @@ export default function NossaCasaPage() {
         position="center 54%"
       />
 
-      <SiteVideoSection video={nossaCasaVideo} />
+      <VideoLinkSection video={nossaCasaVideo} />
 
       <section id="historia" className="bg-paper py-24 md:py-36">
         <div className="content-shell grid gap-14 lg:grid-cols-[0.72fr_1.28fr]">

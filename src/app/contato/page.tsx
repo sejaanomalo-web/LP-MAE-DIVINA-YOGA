@@ -30,9 +30,9 @@ export default function ContatoPage() {
       <section id="horarios" className="bg-paper py-24 md:py-36">
         <div className="content-shell grid gap-14 lg:grid-cols-[0.75fr_1.25fr]">
           <Reveal>
-            <p className="eyebrow">Horários</p>
+            <p className="eyebrow">Horários 2027</p>
             <h2 className="display-title mt-6 text-[3.4rem] sm:text-[4.6rem] lg:text-[6.5rem]">Escolha um espaço na semana para você.</h2>
-            <p className="mt-7 text-xs leading-6 text-ink-soft">Veja os dias e horários das turmas e confirme sua vaga pelo WhatsApp.</p>
+            <p className="mt-7 text-xs leading-6 text-ink-soft">Veja os dias e horários das turmas de 2027 e confirme sua vaga pelo WhatsApp.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={whatsappUrl("Olá! Quero receber a grade atual de aulas da Mãe Divina Yôga.")} target="_blank" rel="noreferrer" className="button-primary !bg-forest">Falar com a equipe <MessageCircle size={15} /></a>
             </div>

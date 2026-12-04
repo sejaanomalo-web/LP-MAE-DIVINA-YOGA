@@ -8,6 +8,8 @@ import {
 import { OmIcon } from "@/components/icons/om-icon";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
+import { VideoLinkSection } from "@/components/ui/video-link-section";
+import { meditacoesVideo } from "@/data/media";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -53,23 +55,13 @@ export default function MeditacoesPage() {
         eyebrow="Meditação e Cuidado"
         title="Presença que se cultiva."
         text="Meditação, estudo, serviço e comunidade como caminhos para aprofundar a prática além do tapete."
-        image="/images/reinor-meditacao-eventos.jpg"
-        imageAlt="Reinor meditando com alunos na sala de prática"
-        position="center 22%"
+        image="/images/om-chanting-grupo.jpg"
+        imageAlt="Grupo em meditação OM Chanting na sala de práticas da Mãe Divina"
+        position="center 40%"
       />
+      <VideoLinkSection video={meditacoesVideo} />
       <section className="bg-paper py-24 md:py-36">
         <div className="content-shell">
-          <Reveal className="mb-16 flex flex-col gap-5 border-b border-ink/15 pb-10 md:flex-row md:items-center md:justify-between">
-            <p className="font-display text-3xl font-medium text-ink md:text-4xl">Conheça o OM Chanting</p>
-            <a
-              href="https://www.youtube.com/watch?v=n8xeOCrf5KE"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase text-terracotta"
-            >
-              Assistir ao vídeo <ArrowUpRight size={16} />
-            </a>
-          </Reveal>
           <Reveal className="max-w-4xl">
             <p className="eyebrow">Caminhos de aprofundamento</p>
             <h2 className="display-title mt-6 text-[3.5rem] sm:text-[5rem] lg:text-[7rem]">
