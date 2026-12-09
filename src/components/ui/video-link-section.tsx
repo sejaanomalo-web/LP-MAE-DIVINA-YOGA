@@ -59,7 +59,7 @@ function VideoPlayerSection({ video, src }: { video: VideoLink; src: string }) {
                 controls
                 playsInline
                 preload="metadata"
-                className="mx-auto block aspect-[9/16] max-h-[78vh] w-full object-cover md:max-h-none"
+                className="mx-auto block aspect-[9/16] w-full max-w-[calc(78vh*9/16)] object-cover md:max-w-none"
               >
                 Seu navegador não reproduz este vídeo.
               </video>
