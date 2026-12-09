@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { Reveal } from "@/components/ui/reveal";
+import { VideoLinkSection } from "@/components/ui/video-link-section";
+import { praticasVideo } from "@/data/media";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -31,6 +33,8 @@ export default function PraticasPage() {
         imageAlt="Alunos na postura do guerreiro durante aula na Mãe Divina"
         position="center 35%"
       />
+
+      <VideoLinkSection video={praticasVideo} />
 
       <section id="historia" className="bg-paper py-24 md:py-36">
         <div className="content-shell grid gap-14 lg:grid-cols-[0.65fr_1.35fr]">

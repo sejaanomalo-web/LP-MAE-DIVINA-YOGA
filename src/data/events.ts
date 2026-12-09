@@ -36,6 +36,7 @@ export const seedEvents: YogaEvent[] = [
     time: "15h - 18h",
     location: "Mãe Divina Yôga",
     excerpt: "Respiração, atenção e prática para levar presença à vida cotidiana.",
+    introTitle: "A vida começa e termina em uma respiração!",
     description:
       "Uma tarde de investigação prática sobre a respiração consciente. O encontro combina fundamentos, exercícios progressivos e pausas de integração para que cada participante reconheça o próprio ritmo.",
     aboutPractice: {
@@ -79,6 +80,7 @@ export const seedEvents: YogaEvent[] = [
     date: "2026-10-03",
     time: "14h - 18h30",
     location: "Local a confirmar",
+    introTitle: "Celebre a divina essência feminina que existe em você, mulher!",
     excerpt: "Um momento para você, mulher, de reconexão do corpo, mente e espírito com sua ancestralidade. Autoconhecimento que respeita seus ciclos naturais e valoriza sua energia feminina.",
     description:
       "Uma vivência para desacelerar, reconhecer ciclos e cultivar presença em um espaço seguro. A programação combina movimento, dinâmicas, rituais de cuidado e práticas de expressão corporal.",
