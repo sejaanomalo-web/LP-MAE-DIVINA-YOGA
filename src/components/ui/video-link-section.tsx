@@ -4,6 +4,7 @@ import type { VideoLink } from "@/data/media";
 import { Reveal } from "@/components/ui/reveal";
 
 export function VideoLinkSection({ video }: { video: VideoLink }) {
+  if (video.src) return <VideoPlayerSection video={video} src={video.src} />;
   if (!video.href) return null;
 
   return (
@@ -39,6 +40,36 @@ export function VideoLinkSection({ video }: { video: VideoLink }) {
               </span>
             </div>
           </a>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function VideoPlayerSection({ video, src }: { video: VideoLink; src: string }) {
+  return (
+    <section aria-label={video.title} className="bg-paper pt-20 md:pt-28">
+      <div className="content-shell">
+        <Reveal>
+          <div className="grid overflow-hidden border border-ink/12 bg-[#fffaf5] shadow-[0_30px_80px_-48px_rgba(36,55,45,0.55)] md:grid-cols-[minmax(0,22rem)_1fr] md:items-center">
+            <div className="bg-forest">
+              <video
+                src={src}
+                poster={video.poster}
+                controls
+                playsInline
+                preload="metadata"
+                className="mx-auto block aspect-[9/16] max-h-[78vh] w-full object-cover md:max-h-none"
+              >
+                Seu navegador não reproduz este vídeo.
+              </video>
+            </div>
+            <div className="flex flex-col justify-center p-7 md:p-10 lg:p-14">
+              <p className="eyebrow">{video.eyebrow}</p>
+              <p className="mt-5 font-display text-3xl leading-[1.08] text-ink md:text-4xl lg:text-5xl">{video.title}</p>
+              <p className="mt-5 text-[0.9rem] leading-7 text-ink-soft">{video.text}</p>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

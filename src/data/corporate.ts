@@ -12,7 +12,15 @@ export type CorporateSolution = {
   tagline: string;
   intro: string[];
   image: CorporateImage;
+  /** Foto do topo da página do item (padrão: image). */
+  heroImage?: CorporateImage;
+  /** Foto do cartão no portfólio (padrão: image). */
+  cardImage?: CorporateImage;
   gallery: CorporateImage[];
+  /** Foto principal do bloco de benefícios (padrão: image). */
+  galleryCover?: CorporateImage;
+  /** Mosaico de fotos com número em destaque (substitui a galeria). */
+  mosaic?: { photos: CorporateImage[]; stat: { prefix: string; value: string; label: string } };
   forWhom: string;
   benefits: string[];
   formats: string[];
@@ -20,7 +28,11 @@ export type CorporateSolution = {
   highlight?: { eyebrow: string; title: string; items: { title: string; text: string }[] };
   /** Link de vídeo do item (YouTube, Instagram...). Vazio = bloco oculto. */
   videoHref: string;
+  /** Vídeo hospedado no próprio site (em /public/videos), tocado na página. */
+  video?: { src: string; poster: string };
 };
+
+const palestrasPhoto = (file: string, alt: string): CorporateImage => ({ src: `/images/palestras-equipes/${file}.jpg`, alt });
 
 export const corporateSolutions: CorporateSolution[] = [
   {
@@ -28,7 +40,7 @@ export const corporateSolutions: CorporateSolution[] = [
     numeral: "I",
     title: "NR-1 & Saúde Mental",
     summary:
-      "Ações educativas e práticas que apoiam o programa de gestão de riscos psicossociais da empresa, com foco em prevenção, escuta e cuidado com as pessoas.",
+      "Ações educativas e práticas que apoiam o programa de gestão de riscos psicossociais da empresa, com foco em prevenção, escuta e cuidado com as pessoas, contribuindo para um GRO (Gerenciamento de Riscos Ocupacionais) eficiente.",
     tagline: "Conformidade começa na gestão. Cuidado começa nas pessoas.",
     intro: [
       "A atualização da NR-1 colocou os riscos psicossociais no centro da gestão de Saúde e Segurança do Trabalho. Sobrecarga, estresse e relações frágeis afetam comunicação, saúde e capacidade de decisão — e pedem ações contínuas, não eventos isolados.",
@@ -97,9 +109,10 @@ export const corporateSolutions: CorporateSolution[] = [
       "São exercícios sem necessidade de roupa especial ou espaço amplo — podem ser feitos na mesa, antes de uma reunião difícil ou no fim de um dia intenso.",
     ],
     image: { src: "/images/pranayama.jpg", alt: "Praticante realizando exercício de respiração alternada", position: "center 22%" },
+    galleryCover: { src: "/images/respiracao-reinor-turma.jpg", alt: "Reinor conduzindo exercício de respiração com a turma", position: "center 32%" },
     gallery: [
       { src: "/images/oficina-pranayama-nadi.jpg", alt: "Oficina de pranayama com respiração alternada", position: "center 30%" },
-      { src: "/images/oficina-pranayama.jpg", alt: "Grupo sentado durante oficina de respiração", position: "center" },
+      { src: "/images/respiracao-nadi-shodhana.jpg", alt: "Praticante realizando respiração alternada sentada no tapete", position: "center 50%" },
     ],
     forWhom: "Qualquer equipe — especialmente áreas com atendimento ao público, metas intensas ou trabalho sob pressão.",
     benefits: [
@@ -116,16 +129,18 @@ export const corporateSolutions: CorporateSolution[] = [
     numeral: "IV",
     title: "Laborais com Yoga",
     summary:
-      "Movimentos acessíveis, respiração e relaxamento para prevenir sobrecarga e devolver mobilidade ao corpo ao longo do dia.",
+      "No Yoga trabalhamos com posturas de sustentação (asanas) e movimentos (vinyasanas). Esse trabalho pode ser direcionado para a necessidade de cada função na empresa, promovendo mais flexibilidade e resistência, prevenindo lesões e dando mais autonomia aos colaboradores.",
     tagline: "Pausas que devolvem o corpo ao trabalho.",
     intro: [
       "A ginástica laboral ganha outra profundidade quando une movimento, respiração e atenção. As sessões de Yoga laboral aliviam tensões acumuladas pela postura, pela repetição e pelo tempo sentado.",
       "As práticas são adaptadas ao espaço disponível e ao perfil da equipe, respeitando todos os corpos — sem exigir experiência prévia.",
+      "As aulas podem estar diretamente ligadas aos planos de ação para atendimento à NR-17, que trata de Ergonomia.",
     ],
     image: { src: "/images/laborais-sesc.jpg", alt: "Colaboradores em prática de Yoga laboral com braços elevados", position: "center 55%" },
+    galleryCover: { src: "/images/laborais-alongamento-solo.jpg", alt: "Colaboradores alongando deitados sobre tapetes durante Yoga laboral", position: "center 60%" },
     gallery: [
-      { src: "/images/visao-comunidade.jpg", alt: "Prática de Yoga em grupo no átrio de uma empresa", position: "center 40%" },
-      { src: "/images/meditacoes.jpg", alt: "Instrutora conduzindo prática em ambiente corporativo", position: "center 60%" },
+      { src: "/images/laborais-sesc-alongamento.jpg", alt: "Turma em alongamento no chão durante Yoga laboral no Sesc", position: "center 55%" },
+      { src: "/images/laborais-sala-pe.jpg", alt: "Colaboradores em prática de pé em sala de treinamento", position: "45% center" },
     ],
     forWhom: "Empresas que querem incluir pausas ativas na rotina, de escritórios a áreas operacionais.",
     benefits: [
@@ -134,7 +149,13 @@ export const corporateSolutions: CorporateSolution[] = [
       "Prevenção de sobrecarga física e mental",
       "Momento de integração entre as pessoas da equipe",
     ],
-    formats: ["Sessões semanais de 15 a 30 min", "Aulas no início ou fim do expediente", "Ações em datas especiais", "No local da empresa"],
+    formats: [
+      "Sessões de até 1h",
+      "Horários de aula flexíveis",
+      "Atendimento no local da empresa",
+      "Ações em datas especiais",
+      "Atendimento no espaço Mãe Divina para grupo fechado",
+    ],
     videoHref: "",
   },
   {
@@ -161,6 +182,26 @@ export const corporateSolutions: CorporateSolution[] = [
       "Temas ajustados à realidade da empresa",
     ],
     formats: ["Palestra de 40 a 90 min", "Palestra + vivência", "Rodas de conversa", "Presencial ou online"],
+    mosaic: {
+      stat: { prefix: "Mais de", value: "150", label: "equipes já treinadas" },
+      photos: [
+        palestrasPhoto("02", "Reinor conduzindo palestra para colaboradores em salão"),
+        palestrasPhoto("01", "Equipe de uniforme reunida em sala de treinamento"),
+        palestrasPhoto("03", "Equipe operacional reunida em oficina após treinamento"),
+        palestrasPhoto("04", "Reinor apresentando conteúdo em auditório"),
+        palestrasPhoto("06", "Colaboradores em sala de aula durante treinamento"),
+        palestrasPhoto("07", "Equipe em galpão após treinamento"),
+        palestrasPhoto("08", "Equipe reunida ao ar livre após treinamento"),
+        palestrasPhoto("13", "Equipe de campo reunida ao lado de caminhões"),
+        palestrasPhoto("09", "Equipe de campo com equipamentos de segurança"),
+        palestrasPhoto("10", "Equipe de campo reunida em rua após treinamento"),
+        palestrasPhoto("05", "Grande grupo de colaboradores após treinamento"),
+        palestrasPhoto("11", "Equipe em oficina com transformador"),
+        palestrasPhoto("12", "Equipe em galpão com equipamentos de trabalho"),
+        palestrasPhoto("14", "Equipe de campo reunida em área rural"),
+        palestrasPhoto("15", "Equipe trabalhando em campo junto à rede elétrica"),
+      ],
+    },
     highlight: {
       eyebrow: "Temas de palestra",
       title: "Alguns dos temas mais procurados.",
@@ -171,6 +212,7 @@ export const corporateSolutions: CorporateSolution[] = [
       ],
     },
     videoHref: "",
+    video: { src: "/videos/palestras.mp4", poster: "/videos/palestras-poster.jpg" },
   },
   {
     slug: "roda-da-vida",
@@ -184,9 +226,11 @@ export const corporateSolutions: CorporateSolution[] = [
       "Conduzida em grupo, a dinâmica abre espaço para reflexão, conversa e compromissos concretos, sempre respeitando a privacidade de cada participante.",
     ],
     image: { src: "/images/roda-da-vida.jpg", alt: "Colaboradores reunidos em auditório durante a dinâmica Roda da Vida", position: "center" },
+    heroImage: { src: "/images/roda-da-vida-reinor.jpg", alt: "Reinor apresentando a dinâmica Roda da Vida", position: "70% 35%" },
+    cardImage: { src: "/images/roda-da-vida-classica.jpg", alt: "Ilustração clássica da Roda da Vida", position: "center" },
     gallery: [
-      { src: "/images/empresas-reinor-apresentacao.jpg", alt: "Condução de dinâmica com equipe em sala de reunião", position: "center 35%" },
-      { src: "/images/eventos-turma.jpg", alt: "Grupo reunido ao final de um encontro", position: "center" },
+      { src: "/images/roda-da-vida-conducao.jpg", alt: "Condução da dinâmica Roda da Vida com colaboradores em salão", position: "center 30%" },
+      { src: "/images/roda-da-vida-dinamica.jpg", alt: "Participantes preenchendo a Roda da Vida durante a dinâmica", position: "center 45%" },
     ],
     forWhom: "Equipes em momentos de mudança, planejamento de ano, integração de novos colaboradores e programas de desenvolvimento.",
     benefits: [
@@ -197,6 +241,7 @@ export const corporateSolutions: CorporateSolution[] = [
     ],
     formats: ["Dinâmica de 1h30 a 2h", "Módulo dentro de programas", "Encontros de liderança", "Presencial"],
     videoHref: "",
+    video: { src: "/videos/roda-da-vida.mp4", poster: "/videos/roda-da-vida-poster.jpg" },
   },
 ];
 
@@ -207,10 +252,11 @@ export function getCorporateSolution(slug: string) {
 export function solutionVideo(item: CorporateSolution): VideoLink {
   return {
     href: item.videoHref,
+    src: item.video?.src,
     eyebrow: `Vídeo · ${item.title}`,
     title: `Veja ${item.title} na prática.`,
     text: "Um pouco de como essa ação acontece com as equipes.",
-    poster: item.gallery[0]?.src ?? item.image.src,
+    poster: item.video?.poster ?? item.gallery[0]?.src ?? item.image.src,
     posterAlt: item.gallery[0]?.alt ?? item.image.alt,
     posterPosition: item.gallery[0]?.position,
   };

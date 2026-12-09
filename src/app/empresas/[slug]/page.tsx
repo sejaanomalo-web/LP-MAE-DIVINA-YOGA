@@ -35,6 +35,7 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
   const index = corporateSolutions.findIndex((entry) => entry.slug === item.slug);
   const next = corporateSolutions[(index + 1) % corporateSolutions.length];
   const others = corporateSolutions.filter((entry) => entry.slug !== item.slug);
+  const hero = item.heroImage ?? item.image;
 
   return (
     <main id="conteudo">
@@ -42,9 +43,9 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
         eyebrow={`Portfólio · ${item.numeral}`}
         title={item.title}
         text={item.tagline}
-        image={item.image.src}
-        imageAlt={item.image.alt}
-        position={item.image.position}
+        image={hero.src}
+        imageAlt={hero.alt}
+        position={hero.position}
         titleClassName="text-[3.4rem] sm:text-[4.8rem] lg:text-[7rem]"
       />
 
@@ -93,7 +94,7 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
         <div className="content-shell grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <Reveal>
             <p className="eyebrow">Benefícios</p>
-            <h2 className="display-title mt-6 text-[3rem] sm:text-[4rem] lg:text-[5rem]">O que a equipe leva.</h2>
+            <h2 className="display-title mt-6 text-[3rem] sm:text-[4rem] lg:text-[5rem]">Para toda a equipe.</h2>
             <ul className="mt-10 border-t border-ink/15">
               {item.benefits.map((benefit) => (
                 <li key={benefit} className="flex items-start gap-4 border-b border-ink/15 py-5 text-sm leading-6 text-ink">
@@ -103,8 +104,34 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
               ))}
             </ul>
           </Reveal>
+          {item.mosaic ? (
+            <Reveal delay={0.08} className="relative">
+              <div className="grid grid-flow-dense grid-cols-4 gap-1.5 sm:grid-cols-6">
+                {item.mosaic.photos.map((photo, photoIndex) => (
+                  <div
+                    key={photo.src}
+                    className={`relative overflow-hidden ${[0, 7, 10].includes(photoIndex) ? "col-span-2 row-span-2" : "aspect-square"}`}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 34vw, 20vw"
+                      className="object-cover"
+                      style={{ objectPosition: photo.position ?? "center" }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="pointer-events-none absolute left-1/2 top-1/2 w-max -translate-x-1/2 -translate-y-1/2 border border-gold/40 bg-forest/90 px-7 py-6 text-center shadow-[0_30px_80px_-30px_rgba(19,30,24,0.8)] backdrop-blur-sm md:px-10 md:py-8">
+                <p className="text-[0.62rem] font-semibold uppercase text-gold">{item.mosaic.stat.prefix}</p>
+                <p className="mt-1 font-display text-6xl font-medium leading-none text-[#fffaf5] md:text-7xl">{item.mosaic.stat.value}</p>
+                <p className="mt-3 text-[0.68rem] font-semibold uppercase text-[#fffaf5]/85">{item.mosaic.stat.label}</p>
+              </div>
+            </Reveal>
+          ) : (
           <Reveal delay={0.08} className="grid grid-cols-2 gap-4">
-            {[item.image, ...item.gallery].slice(0, 3).map((photo, photoIndex) => (
+            {[item.galleryCover ?? item.image, ...item.gallery].slice(0, 3).map((photo, photoIndex) => (
               <div
                 key={`${photo.src}-${photoIndex}`}
                 className={`relative overflow-hidden ${photoIndex === 0 ? "col-span-2 aspect-[16/10]" : "aspect-[4/5]"}`}
@@ -120,6 +147,7 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
               </div>
             ))}
           </Reveal>
+          )}
         </div>
       </section>
 

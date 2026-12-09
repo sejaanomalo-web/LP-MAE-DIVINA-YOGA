@@ -65,12 +65,12 @@ export function CorporatePortfolio() {
               <article className="group flex h-full flex-col overflow-hidden border border-ink/12 bg-[#fffaf5]">
                 <Link href={`/empresas/${item.slug}`} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden>
                   <Image
-                    src={item.image.src}
+                    src={(item.cardImage ?? item.image).src}
                     alt=""
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition duration-700 group-hover:scale-[1.03]"
-                    style={{ objectPosition: item.image.position ?? "center" }}
+                    style={{ objectPosition: (item.cardImage ?? item.image).position ?? "center" }}
                   />
                 </Link>
                 <div className="flex flex-1 flex-col p-7 md:p-8">

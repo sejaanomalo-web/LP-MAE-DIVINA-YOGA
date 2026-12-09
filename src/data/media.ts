@@ -1,6 +1,8 @@
 export type VideoLink = {
   /** Link do vídeo (YouTube, Instagram, Drive...). Vazio = bloco oculto. */
   href: string;
+  /** Vídeo hospedado no próprio site (ex.: /videos/x.mp4). Tem prioridade sobre href. */
+  src?: string;
   eyebrow: string;
   title: string;
   text: string;
