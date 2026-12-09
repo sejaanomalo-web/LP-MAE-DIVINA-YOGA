@@ -31,7 +31,7 @@ export const corporateSolutions: CorporateSolution[] = [
       "Ações educativas e práticas que apoiam o programa de gestão de riscos psicossociais da empresa, com foco em prevenção, escuta e cuidado com as pessoas.",
     tagline: "Conformidade começa na gestão. Cuidado começa nas pessoas.",
     intro: [
-      "A atualização da NR-1 colocou os riscos psicossociais no centro da gestão de Saúde e Segurança do Trabalho. Sobrecarga, estresse e relações frágeis afetam presença, saúde e capacidade de decisão — e pedem ações contínuas, não eventos isolados.",
+      "A atualização da NR-1 colocou os riscos psicossociais no centro da gestão de Saúde e Segurança do Trabalho. Sobrecarga, estresse e relações frágeis afetam comunicação, saúde e capacidade de decisão — e pedem ações contínuas, não eventos isolados.",
       "Unindo a formação em Segurança do Trabalho ao Yoga, à meditação e à educação em saúde mental, a Mãe Divina desenha planos de ação a partir do contexto real de cada equipe, sem fórmulas prontas.",
     ],
     image: { src: "/images/visao-comunidade.jpg", alt: "Prática coletiva de Yoga no átrio de uma empresa", position: "center 40%" },

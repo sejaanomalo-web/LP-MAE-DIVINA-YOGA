@@ -21,6 +21,7 @@ export function CorporatePortfolio() {
           </Reveal>
 
           <Reveal delay={0.08}>
+            <div className="bg-[#e4c1a8] px-5 py-6 sm:px-8 md:py-8">
             <ol className="border-t border-ink/15">
               {corporateSolutions.map((item) => (
                 <li key={item.slug} className="border-b border-ink/15">
@@ -32,10 +33,33 @@ export function CorporatePortfolio() {
                 </li>
               ))}
             </ol>
+            </div>
           </Reveal>
         </div>
 
-        <div className="mt-20 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-20 max-w-3xl">
+          <div className="space-y-6 text-sm leading-8 text-ink-soft">
+            <p>
+              A adequação à NR-01 não deve ser vista apenas como uma obrigação legal, mas como uma <strong className="font-semibold text-ink">DECISÃO ESTRATÉGICA</strong> de negócios.
+            </p>
+            <p>
+              Dados da Organização Mundial da Saúde (OMS) apontam que depressão e ansiedade geram perdas globais superiores a US$ 1 trilhão por ano em produtividade.
+            </p>
+          </div>
+          <p className="my-10 border-l-2 border-terracotta pl-6 font-display text-[2.2rem] font-medium leading-[1.1] text-terracotta md:text-[2.8rem]">
+            E você, sabe quanto sua empresa está deixando de faturar?
+          </p>
+          <div className="space-y-6 text-sm leading-8 text-ink-soft">
+            <p>
+              Empresas que identificam, monitoram e controlam os riscos psicossociais reduzem passivos trabalhistas, melhoram o clima organizacional, aumentam a produtividade e fortalecem sua reputação perante o mercado.
+            </p>
+            <p>
+              Para ajudar os empresários a se adequar às Normas Legais de SST (Segurança e Saúde do Trabalho), a Mãe Divina Yoga apresenta um <strong className="font-semibold text-ink">PORTFÓLIO</strong> com <strong className="font-semibold text-ink">PLANOS DE AÇÃO</strong> validados e estratégicos para cada empresa.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-16 grid gap-5 bg-paper-warm p-5 md:grid-cols-2 lg:grid-cols-3">
           {corporateSolutions.map((item, index) => (
             <Reveal key={item.slug} delay={(index % 3) * 0.06} id={item.slug} className="scroll-mt-28">
               <article className="group flex h-full flex-col overflow-hidden border border-ink/12 bg-[#fffaf5]">
