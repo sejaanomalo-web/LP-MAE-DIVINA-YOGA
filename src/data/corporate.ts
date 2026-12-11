@@ -8,8 +8,9 @@ export type CorporateSolution = {
   title: string;
   /** Resumo curto usado no cartão do portfólio e no menu. */
   summary: string;
-  /** Frase de destaque no topo da página do item. */
+  /** Frase de destaque na apresentação e, por padrão, na capa. */
   tagline: string;
+  hideHeroTagline?: boolean;
   intro: string[];
   image: CorporateImage;
   /** Foto do topo da página do item (padrão: image). */
@@ -105,7 +106,8 @@ export const corporateSolutions: CorporateSolution[] = [
       "Ferramentas simples de respiração para reconhecer sinais de tensão, recuperar o foco e criar pausas possíveis durante o expediente.",
     tagline: "A ferramenta mais acessível que existe: a própria respiração.",
     intro: [
-      "A forma como respiramos muda o estado do corpo e da mente. Com técnicas de pranayama adaptadas ao ambiente corporativo, as pessoas aprendem a perceber a própria ativação e a voltar ao equilíbrio em poucos minutos.",
+      "A forma como respiramos pode influenciar nosso estado de consciência. O pranayama reúne técnicas de respiração da tradição indiana do Yoga. Hoje, estudos investigam seus efeitos sobre o sistema nervoso autônomo, e nós adaptamos essas práticas ao ambiente corporativo.",
+      "Com técnicas acessíveis, as pessoas aprendem a reconhecer os sinais de ativação do corpo, perceber suas reações emocionais e praticar a autorregulação em pausas de poucos minutos.",
       "São exercícios sem necessidade de roupa especial ou espaço amplo — podem ser feitos na mesa, antes de uma reunião difícil ou no fim de um dia intenso.",
     ],
     image: { src: "/images/pranayama.jpg", alt: "Praticante realizando exercício de respiração alternada", position: "center 22%" },
@@ -121,8 +123,15 @@ export const corporateSolutions: CorporateSolution[] = [
       "Apoio à qualidade do sono e ao descanso",
       "Técnicas fáceis de lembrar e aplicar sozinho",
     ],
-    formats: ["Oficina prática", "Pausas respiratórias no expediente", "Módulo dentro de programas", "Online ou presencial"],
+    formats: [
+      "Oficina prática",
+      "Pausas respiratórias no expediente",
+      "Módulo dentro de programas",
+      "Online ou presencial",
+      "Consultoria individual para empresários",
+    ],
     videoHref: "",
+    video: { src: "/videos/respiracao-consciente.mp4", poster: "/videos/respiracao-consciente-poster.jpg" },
   },
   {
     slug: "laborais-com-yoga",
@@ -164,7 +173,8 @@ export const corporateSolutions: CorporateSolution[] = [
     title: "Palestras e comunicação",
     summary:
       "Palestras com conteúdo claro, experiência guiada e ferramentas simples para continuar depois do encontro.",
-    tagline: "Ideias que o corpo consegue lembrar.",
+    tagline: "As ideias iluminam o caminho, as palavras movem montanhas.",
+    hideHeroTagline: true,
     intro: [
       "Cada palestra une conteúdo, vivência e diálogo. Em vez de só ouvir, os participantes experimentam na prática uma ferramenta que podem levar para o dia a dia.",
       "Os temas são ajustados ao momento da empresa — de campanhas como Janeiro Branco e Setembro Amarelo a SIPATs, convenções e encontros de liderança.",
@@ -174,14 +184,20 @@ export const corporateSolutions: CorporateSolution[] = [
       { src: "/images/roda-da-vida.jpg", alt: "Auditório com colaboradores durante palestra", position: "center" },
       { src: "/images/laborais-sesc.jpg", alt: "Participantes em vivência prática após palestra", position: "center 55%" },
     ],
-    forWhom: "SIPATs, campanhas de saúde, convenções, encontros de liderança e integrações de equipe.",
+    forWhom: "SIPATs, campanhas de saúde, convenções, encontros de liderança, integração e desenvolvimento de equipes.",
     benefits: [
       "Conteúdo acessível, sem jargão",
       "Vivência prática incluída em cada encontro",
       "Ferramentas para aplicar logo depois",
       "Temas ajustados à realidade da empresa",
     ],
-    formats: ["Palestra de 40 a 90 min", "Palestra + vivência", "Rodas de conversa", "Presencial ou online"],
+    formats: [
+      "Palestra de 40 a 90 min",
+      "Palestra + vivência",
+      "Rodas de conversa",
+      "Presencial ou online",
+      "Treinamento de oratória para líderes",
+    ],
     mosaic: {
       stat: { prefix: "Mais de", value: "150", label: "equipes já treinadas" },
       photos: [
@@ -228,9 +244,11 @@ export const corporateSolutions: CorporateSolution[] = [
     image: { src: "/images/roda-da-vida.jpg", alt: "Colaboradores reunidos em auditório durante a dinâmica Roda da Vida", position: "center" },
     heroImage: { src: "/images/roda-da-vida-reinor.jpg", alt: "Reinor apresentando a dinâmica Roda da Vida", position: "70% 35%" },
     cardImage: { src: "/images/roda-da-vida-classica.jpg", alt: "Ilustração clássica da Roda da Vida", position: "center" },
+    galleryCover: { src: "/images/roda-da-vida-reinor.jpg", alt: "Reinor apresenta os objetivos da Roda da Vida diante de uma projeção", position: "70% center" },
     gallery: [
-      { src: "/images/roda-da-vida-conducao.jpg", alt: "Condução da dinâmica Roda da Vida com colaboradores em salão", position: "center 30%" },
+      { src: "/images/roda-da-vida-participantes.jpg", alt: "Participantes preenchem a Roda da Vida durante uma vivência em sala", position: "center 45%" },
       { src: "/images/roda-da-vida-dinamica.jpg", alt: "Participantes preenchendo a Roda da Vida durante a dinâmica", position: "center 45%" },
+      { src: "/images/roda-da-vida-preenchimento.jpg", alt: "Detalhe de uma participante preenchendo sua Roda da Vida", position: "center 62%" },
     ],
     forWhom: "Equipes em momentos de mudança, planejamento de ano, integração de novos colaboradores e programas de desenvolvimento.",
     benefits: [

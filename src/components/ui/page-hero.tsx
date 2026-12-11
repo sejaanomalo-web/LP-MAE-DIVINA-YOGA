@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 type PageHeroProps = {
   eyebrow: string;
   title: string;
-  text: string;
+  text?: string;
   image: string;
   imageAlt: string;
   position?: string;
@@ -42,10 +42,12 @@ export function PageHero({
         <div className="max-w-4xl">
           <span className="eyebrow !text-[#efc66d]">{eyebrow}</span>
           <h1 className={`display-title mt-6 text-[#fffaf5] ${titleClassName}`}>{title}</h1>
-          <div className="mt-7 flex max-w-2xl items-start gap-4 border-l border-white/35 pl-5">
-            <ArrowDownRight className="mt-1 hidden shrink-0 text-[#efc66d] sm:block" size={22} />
-            <p className="text-sm leading-7 text-white/76 md:text-base">{text}</p>
-          </div>
+          {text && (
+            <div className="mt-7 flex max-w-2xl items-start gap-4 border-l border-white/35 pl-5">
+              <ArrowDownRight className="mt-1 hidden shrink-0 text-[#efc66d] sm:block" size={22} />
+              <p className="text-sm leading-7 text-white/76 md:text-base">{text}</p>
+            </div>
+          )}
         </div>
       </div>
     </section>

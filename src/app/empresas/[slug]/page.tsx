@@ -36,13 +36,14 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
   const next = corporateSolutions[(index + 1) % corporateSolutions.length];
   const others = corporateSolutions.filter((entry) => entry.slug !== item.slug);
   const hero = item.heroImage ?? item.image;
+  const gallery = [item.galleryCover ?? item.image, ...item.gallery];
 
   return (
     <main id="conteudo">
       <PageHero
         eyebrow={`Portfólio · ${item.numeral}`}
         title={item.title}
-        text={item.tagline}
+        text={item.hideHeroTagline ? undefined : item.tagline}
         image={hero.src}
         imageAlt={hero.alt}
         position={hero.position}
@@ -93,8 +94,7 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
       <section className="bg-sand py-24 md:py-32">
         <div className="content-shell grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <Reveal>
-            <p className="eyebrow">Benefícios</p>
-            <h2 className="display-title mt-6 text-[3rem] sm:text-[4rem] lg:text-[5rem]">Para toda a equipe.</h2>
+            <h2 className="eyebrow">Benefícios para toda a equipe</h2>
             <ul className="mt-10 border-t border-ink/15">
               {item.benefits.map((benefit) => (
                 <li key={benefit} className="flex items-start gap-4 border-b border-ink/15 py-5 text-sm leading-6 text-ink">
@@ -130,23 +130,27 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
               </div>
             </Reveal>
           ) : (
-          <Reveal delay={0.08} className="grid grid-cols-2 gap-4">
-            {[item.galleryCover ?? item.image, ...item.gallery].slice(0, 3).map((photo, photoIndex) => (
-              <div
-                key={`${photo.src}-${photoIndex}`}
-                className={`relative overflow-hidden ${photoIndex === 0 ? "col-span-2 aspect-[16/10]" : "aspect-[4/5]"}`}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                  style={{ objectPosition: photo.position ?? "center" }}
-                />
-              </div>
-            ))}
-          </Reveal>
+            <Reveal delay={0.08} className="grid grid-cols-2 gap-4">
+              {gallery.map((photo, photoIndex) => {
+                const isWide = photoIndex === 0 && gallery.length % 2 === 1;
+
+                return (
+                  <div
+                    key={`${photo.src}-${photoIndex}`}
+                    className={`relative overflow-hidden ${isWide ? "col-span-2 aspect-[16/10]" : "aspect-[4/5]"}`}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes={isWide ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
+                      className="object-cover"
+                      style={{ objectPosition: photo.position ?? "center" }}
+                    />
+                  </div>
+                );
+              })}
+            </Reveal>
           )}
         </div>
       </section>
