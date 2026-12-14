@@ -13,6 +13,8 @@ export function HeroCarousel() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  // Só baixa as imagens dos slides já exibidos e do próximo, em vez de todos de uma vez.
+  const [prepared, setPrepared] = useState<Set<number>>(() => new Set([0]));
 
   useEffect(() => {
     const query = window.matchMedia("(max-width: 767px)");
@@ -29,6 +31,22 @@ export function HeroCarousel() {
     }, AUTOPLAY_DELAY);
     return () => window.clearTimeout(timer);
   }, [active, paused]);
+
+  useEffect(() => {
+    const next = (active + 1) % heroSlides.length;
+    const enqueue = () =>
+      setPrepared((current) => {
+        if (current.has(active) && current.has(next)) return current;
+        return new Set(current).add(active).add(next);
+      });
+    // No primeiro carregamento, espera a página terminar antes de buscar o próximo slide.
+    if (document.readyState === "complete") {
+      enqueue();
+      return;
+    }
+    window.addEventListener("load", enqueue, { once: true });
+    return () => window.removeEventListener("load", enqueue);
+  }, [active]);
 
   const goTo = (index: number) => {
     setActive((index + heroSlides.length) % heroSlides.length);
@@ -48,6 +66,7 @@ export function HeroCarousel() {
           props: { srcSet: mobileSrcSet },
         } = getImageProps({ src: item.imageMobile, alt: item.altMobile, fill: true, sizes: "100vw" });
         const isActive = active === index;
+        const shouldRender = isActive || prepared.has(index);
 
         return (
           <div
@@ -62,24 +81,18 @@ export function HeroCarousel() {
                 : "opacity 900ms ease, visibility 0s 900ms",
             }}
           >
-            {item.fit === "contain" ? (
+            {shouldRender && item.fit === "contain" ? (
               <Image
                 src={item.image}
                 alt=""
                 fill
-                sizes="100vw"
+                sizes="25vw"
+                quality={50}
                 className="hidden scale-110 object-cover opacity-25 blur-xl md:block"
                 aria-hidden="true"
               />
             ) : null}
-            <Image
-              src={item.imageMobile}
-              alt=""
-              fill
-              sizes="100vw"
-              className="scale-110 object-cover opacity-60 blur-xl md:hidden"
-              aria-hidden="true"
-            />
+            {shouldRender ? (
             <picture>
               <source media="(max-width: 767px)" srcSet={mobileSrcSet} sizes="100vw" />
               <Image
@@ -87,12 +100,13 @@ export function HeroCarousel() {
                 alt={isMobile ? item.altMobile : item.alt}
                 fill
                 loading="eager"
-                fetchPriority={index === 0 ? "high" : "low"}
+                fetchPriority={index === 0 ? "high" : "auto"}
                 sizes="100vw"
                 className={`hero-image ${item.fit === "contain" ? "object-cover md:object-contain" : "object-cover"}`}
                 style={{ "--hero-position-mobile": item.positionMobile, "--hero-position-desktop": item.position } as CSSProperties}
               />
             </picture>
+            ) : null}
           </div>
         );
       })}

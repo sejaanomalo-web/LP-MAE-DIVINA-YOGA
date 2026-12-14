@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/webp"],
+    // Sem a variante 3840px: telas retina grandes recebem 2048px, bem mais leve e rápido de gerar.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    qualities: [50, 75],
+    // Mantém as versões otimizadas em cache por 31 dias (padrão: 4h), evitando reprocessar após cada deploy.
+    minimumCacheTTL: 2678400,
   },
   async redirects() {
     return [
@@ -28,6 +33,12 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
+        source: "/:dir(images|videos|brand)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
         ],
       },
       {
