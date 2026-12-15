@@ -222,9 +222,9 @@ export const corporateSolutions: CorporateSolution[] = [
       eyebrow: "Temas de palestra",
       title: "Alguns dos temas mais procurados.",
       items: [
-        { title: "Respirar sob pressão", text: "Como reconhecer ativação, criar pausas e recuperar capacidade de resposta." },
+        { title: "Relações humanas em tempo de IA", text: "Como a tecnologia está mudando as interações entre pessoas, seus benefícios e perigos — e como acompanhar a velocidade da vida atual sem perder a essência que nos torna humanos." },
         { title: "Atenção não é infinita", text: "Foco, fadiga mental e escolhas possíveis em ambientes de alta demanda." },
-        { title: "Presença nas relações", text: "Escuta, limites e consciência para conversas mais humanas e produtivas." },
+        { title: "Comunicação e presença nas relações", text: "Técnicas simples para se expressar de modo assertivo, no momento adequado e da forma certa — e para compreender a mensagem pela atenção dedicada. Conversas que transformam um simples diálogo em uma troca saudável e produtiva." },
       ],
     },
     videoHref: "",

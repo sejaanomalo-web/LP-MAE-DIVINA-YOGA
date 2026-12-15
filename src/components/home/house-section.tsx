@@ -35,7 +35,7 @@ export function HouseSection() {
           <SectionHeading
             eyebrow="Nossa Casa"
             title="O cuidado também pode ter endereço."
-            text="Há nove anos, a Mãe Divina constrói em Cascavel um espaço seguro de reconexão com o corpo, a mente e o espírito. Uma casa que acolhe o universo feminino e abraça todos os que desejam viver com mais consciência."
+            text="Desde 2017, a Mãe Divina constrói em Cascavel um espaço seguro de reconexão com o corpo, a mente e o espírito. Uma casa que acolhe o universo feminino e abraça todos os que desejam viver com mais consciência."
           />
         </Reveal>
 

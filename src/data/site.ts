@@ -158,7 +158,7 @@ export const heroSlides = [
     fit: "contain",
   },
   {
-    eyebrow: "Há nove anos em Cascavel",
+    eyebrow: "Desde 2017 em Cascavel",
     title: "Entre. Respire. Desperte.",
     text: "Uma casa viva, feita de detalhes, histórias e pessoas que escolheram voltar para si.",
     image: "/images/hero-reinor-namaste.jpg",
