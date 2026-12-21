@@ -11,6 +11,8 @@ export type CorporateSolution = {
   /** Frase de destaque na apresentação e, por padrão, na capa. */
   tagline: string;
   hideHeroTagline?: boolean;
+  /** Frase da capa, quando diferente da tagline. */
+  heroTagline?: string;
   intro: string[];
   image: CorporateImage;
   /** Foto do topo da página do item (padrão: image). */
@@ -59,15 +61,15 @@ export const corporateSolutions: CorporateSolution[] = [
       "Ferramentas práticas de regulação emocional para o dia a dia",
       "Registro das ações realizadas para compor o programa interno",
     ],
-    formats: ["Diagnóstico e conversa inicial", "Palestras de sensibilização", "Programas recorrentes", "Trilhas por setor ou liderança"],
+    formats: ["Diagnóstico e conversa inicial", "Palestras de sensibilização", "Programas recorrentes", "Trilhas por setor ou liderança", "Pesquisa on-line para identificação dos riscos psicossociais"],
     highlight: {
       eyebrow: "Como trabalhamos",
       title: "Da atenção despertada ao hábito sustentado.",
       items: [
-        { title: "Diagnóstico", text: "Escuta do contexto, das demandas e dos riscos já mapeados pela empresa." },
+        { title: "Diagnóstico", text: "Estudo detalhado de todos os riscos, visita técnica em todas as áreas da empresa. Laudo técnico analítico." },
         { title: "Interesse", text: "Comunicação e encontros de entrada que aproximam as pessoas do tema." },
         { title: "Experiência", text: "Práticas guiadas que transformam conceitos em vivências assimiláveis." },
-        { title: "Continuidade", text: "Trilhas recorrentes para que o cuidado vire repertório da equipe." },
+        { title: "Continuidade", text: "Planos de ações anuais de acompanhamento, com visitas mensais à empresa, e ferramentas on-line." },
       ],
     },
     videoHref: "",
@@ -79,14 +81,18 @@ export const corporateSolutions: CorporateSolution[] = [
     summary:
       "Treino de atenção plena para reduzir a reatividade, melhorar o foco e trazer mais clareza às decisões em ambientes de alta demanda.",
     tagline: "Atenção não é infinita. Mas pode ser treinada.",
+    heroTagline: "Sua mente como ferramenta para grandes resultados.",
     intro: [
       "Mindfulness é a prática de estar presente, com intenção e sem julgamento, no que está acontecendo agora. Em equipes que vivem sob pressão, essa habilidade faz diferença na forma de comunicar, decidir e lidar com imprevistos.",
+      "Aprenda a entrar num estado da mente conhecido como FLOW, onde a pessoa fica tão profundamente envolvida em uma atividade que sua atenção, concentração e energia parecem se integrar em uma única experiência.",
       "Os encontros combinam explicações simples, meditações guiadas e exercícios curtos que cabem na rotina de trabalho — para que a atenção plena não fique só na sala de prática.",
     ],
     image: { src: "/images/meditacoes.jpg", alt: "Prática de meditação conduzida no espaço de uma empresa", position: "center 60%" },
+    galleryCover: { src: "/images/mindfulness-roda-sala.jpg", alt: "Grupo sentado em roda durante encontro de mindfulness na sala da Mãe Divina", position: "center" },
     gallery: [
       { src: "/images/meditacao-grupo.jpg", alt: "Grupo em meditação sentado lado a lado", position: "center" },
       { src: "/images/visao-comunidade.jpg", alt: "Colaboradores em prática coletiva no átrio da empresa", position: "center 40%" },
+      { src: "/images/mindfulness-cadeiras.jpg", alt: "Colaboradores meditando sentados em cadeiras", position: "center 40%" },
     ],
     forWhom: "Equipes e lideranças que convivem com prazos, excesso de informação e decisões rápidas.",
     benefits: [
@@ -95,7 +101,7 @@ export const corporateSolutions: CorporateSolution[] = [
       "Escuta mais presente nas relações de trabalho",
       "Práticas curtas para repetir sozinho, a qualquer momento",
     ],
-    formats: ["Vivência pontual", "Ciclo de 4 a 8 encontros", "Pausas guiadas no expediente", "Online ou presencial"],
+    formats: ["Vivência pontual", "Ciclo de 4 a 8 encontros", "Pausas guiadas no expediente", "Online ou presencial", "Treinamento prático laboral"],
     videoHref: "",
   },
   {
@@ -186,17 +192,18 @@ export const corporateSolutions: CorporateSolution[] = [
     ],
     forWhom: "SIPATs, campanhas de saúde, convenções, encontros de liderança, integração e desenvolvimento de equipes.",
     benefits: [
-      "Conteúdo acessível, sem jargão",
+      "Conteúdo acessível e fala na linguagem da equipe, da alta direção até o chão de fábrica",
       "Vivência prática incluída em cada encontro",
-      "Ferramentas para aplicar logo depois",
-      "Temas ajustados à realidade da empresa",
+      "Ferramentas validadas pela neurociência e PNL para conscientização e mudança reais",
+      "Temas ajustados à realidade e ao momento da empresa",
     ],
     formats: [
       "Palestra de 40 a 90 min",
       "Palestra + vivência",
-      "Rodas de conversa",
       "Presencial ou online",
       "Treinamento de oratória para líderes",
+      "Grupos focais na empresa",
+      "Equipes de vendas",
     ],
     mosaic: {
       stat: { prefix: "Mais de", value: "150", label: "equipes já treinadas" },

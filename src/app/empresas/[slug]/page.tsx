@@ -43,7 +43,7 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
       <PageHero
         eyebrow={`Portfólio · ${item.numeral}`}
         title={item.title}
-        text={item.hideHeroTagline ? undefined : item.tagline}
+        text={item.hideHeroTagline ? undefined : item.heroTagline ?? item.tagline}
         image={hero.src}
         imageAlt={hero.alt}
         position={hero.position}
