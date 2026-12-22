@@ -21,7 +21,7 @@ export default function EmpresasPage() {
         titleClassName="text-[3.2rem] sm:text-[4.6rem] lg:text-[6.4rem]"
       />
 
-      <CorporatePortfolio />
+      <CorporatePortfolio showResults />
     </main>
   );
 }

@@ -28,7 +28,7 @@ export type CorporateSolution = {
   benefits: string[];
   formats: string[];
   /** Bloco extra opcional (ex.: temas de palestra, metodologia). */
-  highlight?: { eyebrow: string; title: string; items: { title: string; text: string }[] };
+  highlight?: { eyebrow: string; title: string; items: { title: string; text?: string }[] };
   /** Link de vídeo do item (YouTube, Instagram...). Vazio = bloco oculto. */
   videoHref: string;
   /** Vídeo hospedado no próprio site (em /public/videos), tocado na página. */
@@ -64,12 +64,19 @@ export const corporateSolutions: CorporateSolution[] = [
     formats: ["Diagnóstico e conversa inicial", "Palestras de sensibilização", "Programas recorrentes", "Trilhas por setor ou liderança", "Pesquisa on-line para identificação dos riscos psicossociais"],
     highlight: {
       eyebrow: "Como trabalhamos",
-      title: "Da atenção despertada ao hábito sustentado.",
+      title: "Metodologia única no Brasil para empresas e equipes.",
       items: [
-        { title: "Diagnóstico", text: "Estudo detalhado de todos os riscos, visita técnica em todas as áreas da empresa. Laudo técnico analítico." },
-        { title: "Interesse", text: "Comunicação e encontros de entrada que aproximam as pessoas do tema." },
-        { title: "Experiência", text: "Práticas guiadas que transformam conceitos em vivências assimiláveis." },
-        { title: "Continuidade", text: "Planos de ações anuais de acompanhamento, com visitas mensais à empresa, e ferramentas on-line." },
+        { title: "Reunião inicial com a gestão e a equipe de SST" },
+        { title: "Visita técnica na área operacional da empresa" },
+        { title: "Estudo do PGR e do GRO da empresa" },
+        { title: "Pesquisa dos riscos psicossociais com os colaboradores" },
+        { title: "Apresentação e definição dos planos de ação para a gestão e o SST" },
+        { title: "Palestra presencial inicial com todo o corpo de colaboradores" },
+        { title: "Cadastro e liberação da plataforma de estudos para os colaboradores" },
+        { title: "Acompanhamento e execução mensal das ações durante o ano" },
+        { title: "Apresentação de relatórios quadrimestrais com resultados" },
+        { title: "Apresentação e fechamento final de um ano para a liderança e o SST" },
+        { title: "Palestra final de ciclo para toda a empresa" },
       ],
     },
     videoHref: "",
@@ -230,6 +237,7 @@ export const corporateSolutions: CorporateSolution[] = [
       title: "Alguns dos temas mais procurados.",
       items: [
         { title: "Relações humanas em tempo de IA", text: "Como a tecnologia está mudando as interações entre pessoas, seus benefícios e perigos — e como acompanhar a velocidade da vida atual sem perder a essência que nos torna humanos." },
+        { title: "Segurança no trabalho como hábito", text: "Como criar uma cultura e comportamentos de segurança de modo consciente." },
         { title: "Atenção não é infinita", text: "Foco, fadiga mental e escolhas possíveis em ambientes de alta demanda." },
         { title: "Comunicação e presença nas relações", text: "Técnicas simples para se expressar de modo assertivo, no momento adequado e da forma certa — e para compreender a mensagem pela atenção dedicada. Conversas que transformam um simples diálogo em uma troca saudável e produtiva." },
       ],
@@ -251,7 +259,7 @@ export const corporateSolutions: CorporateSolution[] = [
     image: { src: "/images/roda-da-vida.jpg", alt: "Colaboradores reunidos em auditório durante a dinâmica Roda da Vida", position: "center" },
     heroImage: { src: "/images/roda-da-vida-reinor.jpg", alt: "Reinor apresentando a dinâmica Roda da Vida", position: "70% 35%" },
     cardImage: { src: "/images/roda-da-vida-classica.jpg", alt: "Ilustração clássica da Roda da Vida", position: "center" },
-    galleryCover: { src: "/images/roda-da-vida-reinor.jpg", alt: "Reinor apresenta os objetivos da Roda da Vida diante de uma projeção", position: "70% center" },
+    galleryCover: { src: "/images/roda-da-vida-reinor-palco.jpg", alt: "Reinor conduzindo palestra com microfone diante de uma projeção", position: "30% center" },
     gallery: [
       { src: "/images/roda-da-vida-participantes.jpg", alt: "Participantes preenchem a Roda da Vida durante uma vivência em sala", position: "center 45%" },
       { src: "/images/roda-da-vida-dinamica.jpg", alt: "Participantes preenchendo a Roda da Vida durante a dinâmica", position: "center 45%" },
@@ -268,6 +276,18 @@ export const corporateSolutions: CorporateSolution[] = [
     videoHref: "",
     video: { src: "/videos/roda-da-vida.mp4", poster: "/videos/roda-da-vida-poster.jpg" },
   },
+];
+
+/** Resultados gerais para a empresa, exibidos na página Para Empresas. */
+export const corporateResults = [
+  "Menor absenteísmo",
+  "Equipes mais engajadas e produtivas",
+  "Menor incidência de acidentes por distração",
+  "Melhoria na comunicação e no respeito",
+  "Diminuição de retrabalho e de perdas na linha de produção ou no serviço",
+  "Criação de boas relações e melhor clima organizacional",
+  "Desenvolvimento de líderes",
+  "Descoberta e retenção de talentos",
 ];
 
 export function getCorporateSolution(slug: string) {

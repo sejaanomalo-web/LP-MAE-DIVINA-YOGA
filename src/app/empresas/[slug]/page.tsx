@@ -164,10 +164,16 @@ export default async function CorporateSolutionPage({ params }: PageProps) {
             </Reveal>
             <div className={`mt-14 grid gap-5 ${item.highlight.items.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
               {item.highlight.items.map((entry, entryIndex) => (
-                <Reveal key={entry.title} delay={entryIndex * 0.06} className="border border-white/20 p-7">
+                <Reveal key={entry.title} delay={Math.min(entryIndex, 5) * 0.06} className="border border-white/20 p-7">
                   <span className="text-[0.6rem] text-white/45">{String(entryIndex + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-8 font-display text-3xl font-semibold text-[#fffaf5]">{entry.title}</h3>
-                  <p className="mt-4 text-[0.8125rem] leading-7 text-white/70">{entry.text}</p>
+                  {entry.text ? (
+                    <>
+                      <h3 className="mt-8 font-display text-3xl font-semibold text-[#fffaf5]">{entry.title}</h3>
+                      <p className="mt-4 text-[0.8125rem] leading-7 text-white/70">{entry.text}</p>
+                    </>
+                  ) : (
+                    <h3 className="mt-6 font-display text-2xl font-semibold leading-snug text-[#fffaf5]">{entry.title}</h3>
+                  )}
                 </Reveal>
               ))}
             </div>

@@ -2,12 +2,12 @@ import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
-import { corporateSolutions } from "@/data/corporate";
+import { corporateResults, corporateSolutions } from "@/data/corporate";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const corporateProposalUrl = whatsappUrl("Olá, Reinor! Quero receber uma proposta de ações da Mãe Divina para minha empresa.");
 
-export function CorporatePortfolio() {
+export function CorporatePortfolio({ showResults = false }: { showResults?: boolean }) {
   return (
     <section id="portfolio" className="scroll-mt-20 bg-paper py-24 md:py-36">
       <div className="content-shell">
@@ -93,9 +93,30 @@ export function CorporatePortfolio() {
           As ações de Yoga e bem-estar são complementares e não substituem inventário de riscos, avaliação técnica, acompanhamento clínico ou demais obrigações de Saúde e Segurança do Trabalho.
         </p>
 
+        {showResults ? <CorporateResults /> : null}
+
         <CorporateCta className="mt-16" />
       </div>
     </section>
+  );
+}
+
+function CorporateResults() {
+  return (
+    <div className="mt-20 bg-terracotta p-8 text-white md:mt-28 md:p-12 lg:p-16">
+      <Reveal>
+        <p className="eyebrow !text-gold">Resultados para a empresa</p>
+        <h2 className="display-title mt-6 max-w-3xl text-[2.8rem] text-[#fffaf5] sm:text-[3.6rem] lg:text-[4.4rem]">O que muda quando as pessoas são cuidadas.</h2>
+      </Reveal>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {corporateResults.map((result, index) => (
+          <Reveal key={result} delay={Math.min(index, 4) * 0.05} className="border border-white/20 p-6">
+            <span className="text-[0.6rem] text-white/45">{String(index + 1).padStart(2, "0")}</span>
+            <p className="mt-5 font-display text-2xl font-semibold leading-snug text-[#fffaf5]">{result}</p>
+          </Reveal>
+        ))}
+      </div>
+    </div>
   );
 }
 
