@@ -101,21 +101,27 @@ export function CorporatePortfolio({ showResults = false }: { showResults?: bool
   );
 }
 
+const resultNumerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
 function CorporateResults() {
   return (
-    <div className="mt-20 bg-terracotta p-8 text-white md:mt-28 md:p-12 lg:p-16">
+    <div className="mt-20 grid gap-12 md:mt-28 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
       <Reveal>
-        <p className="eyebrow !text-gold">Resultados para a empresa</p>
-        <h2 className="display-title mt-6 max-w-3xl text-[2.8rem] text-[#fffaf5] sm:text-[3.6rem] lg:text-[4.4rem]">O que muda quando as pessoas são cuidadas.</h2>
+        <p className="eyebrow">Resultados para a empresa</p>
+        <h2 className="display-title mt-6 text-[2.8rem] sm:text-[3.6rem] lg:text-[4.4rem]">O que muda quando as pessoas são cuidadas.</h2>
       </Reveal>
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {corporateResults.map((result, index) => (
-          <Reveal key={result} delay={Math.min(index, 4) * 0.05} className="border border-white/20 p-6">
-            <span className="text-[0.6rem] text-white/45">{String(index + 1).padStart(2, "0")}</span>
-            <p className="mt-5 font-display text-2xl font-semibold leading-snug text-[#fffaf5]">{result}</p>
-          </Reveal>
-        ))}
-      </div>
+      <Reveal delay={0.08}>
+        <div className="bg-[#e4c1a8] px-5 py-6 sm:px-8 md:py-8">
+          <ol className="border-t border-ink/15">
+            {corporateResults.map((result, index) => (
+              <li key={result} className="flex items-center gap-5 border-b border-ink/15 py-4">
+                <span className="w-9 shrink-0 font-display text-xl text-terracotta">{resultNumerals[index]}</span>
+                <span className="flex-1 font-display text-2xl text-ink md:text-[1.7rem]">{result}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Reveal>
     </div>
   );
 }
